@@ -1,1 +1,22 @@
-<p>data-form works!</p>
+// formGroup: é uma diretiva que permite associar o formulário com a variável do componente. Ele é usado para associar um grupo de controles de formulário a um elemento HTML específico, permitindo que o estado e os valores do grupo de controles sejam gerenciados de forma centralizada.
+// formControlName: é uma diretiva que é usada para associar um controle de formulário a um campo de entrada, como um input ou textarea, permitindo que o valor do controle seja atualizado automaticamente com base na interação do usuário com o elemento HTML.
+
+<form [formGroup]="formulario">
+  <div class="form-group mb-3">
+    <label for="nome" class="form-label">Nome</label>
+
+    <input type="text" class="form-control" id="nome" placeholder="Nome" 
+      formControlName="nome">
+  </div>
+
+  <div class="form-group mb-3">
+    <label for="email" class="form-label">Email</label>
+    
+    <input type="email" class="form-control" id="email" placeholder="nome@email.com"
+      formControlName="email">
+  </div>
+
+  <button type="submit" class="btn-solid theme-primary mt-3">Submit</button>
+
+  <app-form-debug [form]="formulario"></app-form-debug>
+</form>

@@ -8,13 +8,13 @@ import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 })
 export class DataFormComponent implements OnInit {
 
-  formulario: FormGroup;
+  formulario!: FormGroup;
 
   constructor(private formBuilder: FormBuilder) { }
 
   ngOnInit(): void {
 
-    // 1. Usando FormGroup e FormControl para criar o formulário
+    // 1. Usando FormGroup e FormControl para criar o formulário   
     // this.formulario = new FormGroup({
     //   nome: new FormControl(null),
     //   email: new FormControl(null)
