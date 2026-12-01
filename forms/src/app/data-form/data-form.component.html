@@ -3,7 +3,7 @@ formGroup: é uma diretiva que permite associar o formulário com a variável do
 formControlName: é uma diretiva que é usada para associar um controle de formulário a um campo de entrada, como um input ou textarea, permitindo que o valor do controle seja atualizado automaticamente com base na interação do usuário com o elemento HTML.
 -->
 
-<form [formGroup]="formulario">
+<form [formGroup]="formulario" (ngSubmit)="onSubmit()">
   <div class="form-group mb-3">
     <label for="nome" class="form-label">Nome</label>
 
