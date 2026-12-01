@@ -33,10 +33,20 @@ export class DataFormComponent implements OnInit {
   }
 
   onSubmit(): void {
-    console.log(this.formulario.value);
+    console.log(this.formulario);
 
     this.http.post('https://httpbin.org/post', JSON.stringify(this.formulario.value))
-      .subscribe(dados => console.log(dados));
+      .subscribe(dados => {
+        console.log(dados);
+        // Resetando o formulário após o envio dos dados
+        this.resetar();
+      }, (error: any) => {
+        alert(`Ocorreu um erro ao enviar o formulário: ${error.message}`);
+      });
+  }
+
+  resetar(): void {
+    this.formulario.reset();
   }
 
 }

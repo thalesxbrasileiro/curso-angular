@@ -19,14 +19,18 @@ export class TemplateFormComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  onSubmit(form: NgForm) {
-    console.log(form);
+  onSubmit(formulario: NgForm) {
+    console.log(formulario);
 
     // console.log(this.usuario);
 
     // Faz a requisição POST para enviar os dados do formulário para o servidor em formato JSON
-    this.http.post('https://httpbin.org/post', JSON.stringify(form.value))
-      .subscribe(dados => console.log(dados));
+    this.http.post('https://httpbin.org/post', JSON.stringify(formulario.value))
+      .subscribe(dados => {
+        console.log(dados);
+        // Resetando o formulário após o envio dos dados
+        formulario.form.reset();
+      });
   }
 
   verificaValidTouched(campo: NgModel) {
