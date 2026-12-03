@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, NgModel, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-data-form',
@@ -49,6 +49,25 @@ export class DataFormComponent implements OnInit {
 
   resetar(): void {
     this.formulario.reset();
+  }
+
+  verificaValidTouched(campo: any) {
+    return !this.formulario.get(campo)?.valid && this.formulario.get(campo)?.touched;
+    // return !this.formulario.controls[campo]?.valid && this.formulario.controls[campo]?.touched;    // Outra forma de verificar
+  }
+
+  verificaEmailInvalido() {
+    let campoEmail = this.formulario.get('email');
+
+    if (campoEmail?.errors) {
+      return campoEmail?.errors?.['email'] && campoEmail?.touched;
+    }
+  }
+  
+  aplicaCssErro(campo: any) {
+    return {
+      'is-invalid': this.verificaValidTouched(campo)
+    };
   }
 
 }
