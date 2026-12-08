@@ -26,8 +26,15 @@ export class DataFormComponent implements OnInit {
 
     // 2. Usando FormBuilder para criar o formulário
     this.formulario = this.formBuilder.group({
-      nome: [null, Validators.required],
-      email: [null, [Validators.required, Validators.email]]
+      nome: [null, [Validators.required, Validators.minLength(3)]],
+      email: [null, [Validators.required, Validators.email]],
+      cep: [null, Validators.required],
+      numero: [null, Validators.required],
+      complemento: [null],
+      rua: [null, Validators.required],
+      bairro: [null, Validators.required],
+      cidade: [null, Validators.required],
+      estado: [null, Validators.required]
       // nome: [null, [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
       // email: [null, Validators.pattern('/^[a-z0-9.]+@[a-z0-9]+\.[a-z]+\.([a-z]+)?$/i')]
     });
@@ -51,7 +58,7 @@ export class DataFormComponent implements OnInit {
     this.formulario.reset();
   }
 
-  verificaValidTouched(campo: any) {
+  verificaValidTouched(campo: string) {
     return !this.formulario.get(campo)?.valid && this.formulario.get(campo)?.touched;
     // return !this.formulario.controls[campo]?.valid && this.formulario.controls[campo]?.touched;    // Outra forma de verificar
   }
@@ -64,7 +71,7 @@ export class DataFormComponent implements OnInit {
     }
   }
   
-  aplicaCssErro(campo: any) {
+  aplicaCssErro(campo: string) {
     return {
       'is-invalid': this.verificaValidTouched(campo)
     };

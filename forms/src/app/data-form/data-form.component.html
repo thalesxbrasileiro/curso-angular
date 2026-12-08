@@ -33,6 +33,93 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
     </app-campo-control-erro>
   </div>
 
+  <div class="form-group">
+
+    <div class="row">
+      <div class="col-3">
+        <label for="cep" class="form-label">CEP</label>
+
+        <input type="text" class="form-control" id="cep" 
+          formControlName="cep" [ngClass]="aplicaCssErro('cep')">
+
+        <div *ngIf="verificaValidTouched('cep')" class="invalid-feedback">
+          CEP é obrigatório
+        </div>
+      </div>
+
+      <div class="col-3">
+        <label for="numero" class="form-label">Número</label>
+
+        <input type="text" class="form-control" id="numero" 
+          formControlName="numero" 
+          [ngClass]="aplicaCssErro('numero')">
+
+        <div *ngIf="verificaValidTouched('numero')" class="invalid-feedback">
+          Número é obrigatório
+        </div>
+      </div>
+
+      <div class="col-6">
+        <label for="complemento" class="form-label">Complemento</label>
+        
+        <input type="text" class="form-control" id="complemento" 
+          formControlName="complemento"
+          [ngClass]="aplicaCssErro('complemento')">
+      </div>
+    </div>
+
+    <div class="form-group mt-3">
+      <label for="rua" class="form-label">Rua</label>
+      
+      <input type="text" class="form-control" id="rua" 
+        formControlName="rua"
+        [ngClass]="aplicaCssErro('rua')"> 
+      
+      <div *ngIf="verificaValidTouched('rua')" class="invalid-feedback">
+        Rua é obrigatório
+      </div>
+    </div>
+
+    <div class="row mt-3">
+      <div class="col-5">
+        <label for="bairro" class="form-label">Bairro</label>
+        
+        <input type="text" class="form-control" id="bairro" 
+          formControlName="bairro"
+          [ngClass]="aplicaCssErro('bairro')">
+        
+        <div *ngIf="verificaValidTouched('bairro')" class="invalid-feedback">
+          Bairro é obrigatório
+        </div>
+      </div>
+
+      <div class="col-4">
+        <label for="cidade" class="form-label">Cidade</label>
+        
+        <input type="text" class="form-control" id="cidade" 
+          formControlName="cidade"
+          [ngClass]="aplicaCssErro('cidade')">
+        
+        <div *ngIf="verificaValidTouched('cidade')" class="invalid-feedback">
+          Cidade é obrigatório
+        </div>
+      </div>
+
+      <div class="col-3">
+        <label for="estado" class="form-label">Estado</label>
+        
+        <input type="text" class="form-control" id="estado" 
+          formControlName="estado"
+          [ngClass]="aplicaCssErro('estado')">
+        
+        <div *ngIf="verificaValidTouched('estado')" class="invalid-feedback">
+          Estado é obrigatório
+        </div>
+      </div>
+    </div>
+
+  </div>
+
   <button type="submit" class="btn-solid theme-primary mt-3">Submit</button>
   <button type="button" class="btn mt-3 ms-2" (click)="resetar()">Cancelar</button>
 
