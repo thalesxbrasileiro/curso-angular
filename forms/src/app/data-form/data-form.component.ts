@@ -57,7 +57,8 @@ export class DataFormComponent implements OnInit {
   onSubmit(): void {
     console.log(this.formulario);
 
-    this.http.post('https://httpbin.org/post', JSON.stringify(this.formulario.value))
+    if(this.formulario.valid) {
+      this.http.post('https://httpbin.org/post', JSON.stringify(this.formulario.value))
       .subscribe(dados => {
         console.log(dados);
         // Resetando o formulário após o envio dos dados
@@ -65,6 +66,26 @@ export class DataFormComponent implements OnInit {
       }, (error: any) => {
         alert(`Ocorreu um erro ao enviar o formulário: ${error.message}`);
       });
+    } else {
+      console.log('Formulário inválido');
+
+      this.formulario.markAllAsTouched();                     // Método nativo do Angular para marcar todos os campos como tocados
+      // this.verificaValidacoesFormulario(this.formulario);  // Método personalizado para marcar todos os campos como tocados
+    }
+  }
+
+  verificaValidacoesFormulario(formGroup: FormGroup) {
+    Object.keys(formGroup.controls).forEach(campo => {
+      console.log(campo);
+      
+      const controle = formGroup.get(campo);
+      
+      if (controle instanceof FormGroup) {
+        this.verificaValidacoesFormulario(controle);
+      } else {
+        controle?.markAsDirty();
+      }
+    });
   }
 
   resetar(): void {
@@ -120,7 +141,6 @@ export class DataFormComponent implements OnInit {
     }
   }
 
-  
   populaFormulario(dados: any) {
     // this.formulario.get('endereco')?.setValue({        // Exige que todos os campos do formulário sejam preenchidos
     //   cep: dados.cep,
