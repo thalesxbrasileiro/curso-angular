@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, NgModel, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, NgForm, NgModel, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-data-form',
@@ -88,6 +88,74 @@ export class DataFormComponent implements OnInit {
     return {
       'is-invalid': this.verificaValidTouched(campo)
     };
+  }
+
+  consultaCEP() {
+    let valor = this.formulario.get('endereco.cep')?.value;
+    let form = this.formulario;
+
+    console.log(valor);
+    
+    //Nova variável "cep" somente com dígitos.
+    var cep = valor.replace(/\D/g, '');
+
+    //Verifica se campo cep possui valor informado.
+    if (cep != "") {
+
+      //Expressão regular para validar o CEP.
+      var validacep = /^[0-9]{8}$/;
+
+      //Valida o formato do CEP.
+      if (validacep.test(cep)) {
+
+        this.resetaDadosFormulario();
+
+        //Faz a chamada GET
+        this.http.get(`https://viacep.com.br/ws/${cep}/json`)
+          .subscribe(
+            // dados => console.log(dados)
+            dados => this.populaFormulario(dados)   // Quando a requisição dá certo
+          );
+      }
+    }
+  }
+
+  
+  populaFormulario(dados: any) {
+    // this.formulario.get('endereco')?.setValue({        // Exige que todos os campos do formulário sejam preenchidos
+    //   cep: dados.cep,
+    //   numero: this.formulario.get('endereco.numero')?.value,
+    //   complemento: dados.complemento,
+    //   rua: dados.logradouro,
+    //   bairro: dados.bairro,
+    //   cidade: dados.localidade,
+    //   estado: dados.uf
+    // });
+
+    this.formulario.patchValue({      // Atualiza apenas os campos especificados do formulário, sem exigir todos os campos preenchidos
+      endereco: {
+        cep: dados.cep,
+        complemento: dados.complemento,
+        rua: dados.logradouro,
+        bairro: dados.bairro,
+        cidade: dados.localidade,
+        estado: dados.uf
+      }
+    });
+
+    // this.formulario.get('nome')?.setValue('Thales');
+  }
+    
+  resetaDadosFormulario() {
+    this.formulario.patchValue({
+      endereco: {
+        complemento: null,
+        rua: null,
+        bairro: null,
+        cidade: null,
+        estado: null
+      }
+    });
   }
 
 }

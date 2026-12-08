@@ -40,7 +40,8 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
         <label for="cep" class="form-label">CEP</label>
 
         <input type="text" class="form-control" id="cep" 
-          formControlName="cep" [ngClass]="aplicaCssErro('endereco.cep')">
+          formControlName="cep" [ngClass]="aplicaCssErro('endereco.cep')"
+          (blur)="consultaCEP()">
 
         <div *ngIf="verificaValidTouched('endereco.cep')" class="invalid-feedback">
           CEP é obrigatório
