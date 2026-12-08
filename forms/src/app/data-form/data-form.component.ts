@@ -37,7 +37,7 @@ export class DataFormComponent implements OnInit {
     // 2. Usando FormBuilder para criar o formulário
     this.formulario = this.formBuilder.group({
       nome: [null, [Validators.required, Validators.minLength(3)]],
-      email: [null, Validators.required],
+      email: [null, [Validators.required, Validators.email]],
       
       endereco: this.formBuilder.group({
         cep: [null, Validators.required],
