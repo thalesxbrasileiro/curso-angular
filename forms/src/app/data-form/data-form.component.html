@@ -33,16 +33,16 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
     </app-campo-control-erro>
   </div>
 
-  <div class="form-group">
+  <div formGroupName="endereco">
 
     <div class="row">
       <div class="col-3">
         <label for="cep" class="form-label">CEP</label>
 
         <input type="text" class="form-control" id="cep" 
-          formControlName="cep" [ngClass]="aplicaCssErro('cep')">
+          formControlName="cep" [ngClass]="aplicaCssErro('endereco.cep')">
 
-        <div *ngIf="verificaValidTouched('cep')" class="invalid-feedback">
+        <div *ngIf="verificaValidTouched('endereco.cep')" class="invalid-feedback">
           CEP é obrigatório
         </div>
       </div>
@@ -52,9 +52,9 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
 
         <input type="text" class="form-control" id="numero" 
           formControlName="numero" 
-          [ngClass]="aplicaCssErro('numero')">
+          [ngClass]="aplicaCssErro('endereco.numero')">
 
-        <div *ngIf="verificaValidTouched('numero')" class="invalid-feedback">
+        <div *ngIf="verificaValidTouched('endereco.numero')" class="invalid-feedback">
           Número é obrigatório
         </div>
       </div>
@@ -64,7 +64,7 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
         
         <input type="text" class="form-control" id="complemento" 
           formControlName="complemento"
-          [ngClass]="aplicaCssErro('complemento')">
+          [ngClass]="aplicaCssErro('endereco.complemento')">
       </div>
     </div>
 
@@ -73,9 +73,9 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
       
       <input type="text" class="form-control" id="rua" 
         formControlName="rua"
-        [ngClass]="aplicaCssErro('rua')"> 
+        [ngClass]="aplicaCssErro('endereco.rua')"> 
       
-      <div *ngIf="verificaValidTouched('rua')" class="invalid-feedback">
+      <div *ngIf="verificaValidTouched('endereco.rua')" class="invalid-feedback">
         Rua é obrigatório
       </div>
     </div>
@@ -86,9 +86,9 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
         
         <input type="text" class="form-control" id="bairro" 
           formControlName="bairro"
-          [ngClass]="aplicaCssErro('bairro')">
+          [ngClass]="aplicaCssErro('endereco.bairro')">
         
-        <div *ngIf="verificaValidTouched('bairro')" class="invalid-feedback">
+        <div *ngIf="verificaValidTouched('endereco.bairro')" class="invalid-feedback">
           Bairro é obrigatório
         </div>
       </div>
@@ -98,9 +98,9 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
         
         <input type="text" class="form-control" id="cidade" 
           formControlName="cidade"
-          [ngClass]="aplicaCssErro('cidade')">
+          [ngClass]="aplicaCssErro('endereco.cidade')">
         
-        <div *ngIf="verificaValidTouched('cidade')" class="invalid-feedback">
+        <div *ngIf="verificaValidTouched('endereco.cidade')" class="invalid-feedback">
           Cidade é obrigatório
         </div>
       </div>
@@ -110,9 +110,9 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
         
         <input type="text" class="form-control" id="estado" 
           formControlName="estado"
-          [ngClass]="aplicaCssErro('estado')">
+          [ngClass]="aplicaCssErro('endereco.estado')">
         
-        <div *ngIf="verificaValidTouched('estado')" class="invalid-feedback">
+        <div *ngIf="verificaValidTouched('endereco.estado')" class="invalid-feedback">
           Estado é obrigatório
         </div>
       </div>

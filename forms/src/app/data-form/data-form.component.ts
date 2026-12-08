@@ -20,23 +20,36 @@ export class DataFormComponent implements OnInit {
 
     // 1. Usando FormGroup e FormControl para criar o formulário   
     // this.formulario = new FormGroup({
-    //   nome: new FormControl(null),
-    //   email: new FormControl(null)
+    //   nome: new FormControl(null, [Validators.required, Validators.minLength(3)]),
+    //   email: new FormControl(null, [Validators.required, Validators.email]),
+
+    //   endereco: new FormGroup({
+    //     cep: new FormControl(null, Validators.required),
+    //     numero: new FormControl(null, Validators.required),
+    //     complemento: new FormControl(null),
+    //     rua: new FormControl(null, Validators.required),
+    //     bairro: new FormControl(null, Validators.required),
+    //     cidade: new FormControl(null, Validators.required),
+    //     estado: new FormControl(null, Validators.required)
+    //   })
     // });
 
     // 2. Usando FormBuilder para criar o formulário
     this.formulario = this.formBuilder.group({
       nome: [null, [Validators.required, Validators.minLength(3)]],
-      email: [null, [Validators.required, Validators.email]],
-      cep: [null, Validators.required],
-      numero: [null, Validators.required],
-      complemento: [null],
-      rua: [null, Validators.required],
-      bairro: [null, Validators.required],
-      cidade: [null, Validators.required],
-      estado: [null, Validators.required]
-      // nome: [null, [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
-      // email: [null, Validators.pattern('/^[a-z0-9.]+@[a-z0-9]+\.[a-z]+\.([a-z]+)?$/i')]
+      email: [null, Validators.required],
+      
+      endereco: this.formBuilder.group({
+        cep: [null, Validators.required],
+        numero: [null, Validators.required],
+        complemento: [null],
+        rua: [null, Validators.required],
+        bairro: [null, Validators.required],
+        cidade: [null, Validators.required],
+        estado: [null, Validators.required]
+        // nome: [null, [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
+        // email: [null, Validators.pattern('/^[a-z0-9.]+@[a-z0-9]+\.[a-z]+\.([a-z]+)?$/i')]
+      })      
     });
     
   }
