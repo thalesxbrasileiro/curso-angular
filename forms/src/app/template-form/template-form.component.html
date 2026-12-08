@@ -139,6 +139,7 @@ No Input, podemos usar tando [class.is-invalid] quanto [ngClass] para aplicar cl
   </div>
 
   <button type="submit" class="btn-solid theme-primary mt-7" [disabled]="f.invalid">Submit</button>
+  <button type="button" class="btn theme-primary mt-7 ms-2" (click)="f.reset()">Cancelar</button>
 
   <app-form-debug [form]="f"></app-form-debug>
 </form>
