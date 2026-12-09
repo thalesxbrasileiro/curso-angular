@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, NgForm, NgModel, Validators } from '@angular/forms';
+import { DropdownService } from '../shared/services/dropdown.service';
+import { EstadoBr } from '../shared/models/estado-br';
 
 @Component({
   selector: 'app-data-form',
@@ -10,13 +12,21 @@ import { FormBuilder, FormControl, FormGroup, NgForm, NgModel, Validators } from
 export class DataFormComponent implements OnInit {
 
   formulario!: FormGroup;
+  estados: EstadoBr[] = [];
 
   constructor(
     private formBuilder: FormBuilder,
-    private http: HttpClient
+    private http: HttpClient,
+    private dropdownService: DropdownService
   ) { }
 
   ngOnInit(): void {
+
+    this.dropdownService.getEstadoBr().subscribe(dados => {
+      this.estados = dados.estados;
+      console.log(dados.estados);
+      
+    });
 
     // 1. Usando FormGroup e FormControl para criar o formulário   
     // this.formulario = new FormGroup({
