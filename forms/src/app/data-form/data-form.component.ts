@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, NgForm, NgModel, Validators } from '@angular/forms';
 import { DropdownService } from '../shared/services/dropdown.service';
 import { EstadoBr } from '../shared/models/estado-br';
+import { ConsultaCepService } from '../shared/services/consulta-cep.service';
 
 @Component({
   selector: 'app-data-form',
@@ -17,7 +18,8 @@ export class DataFormComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private http: HttpClient,
-    private dropdownService: DropdownService
+    private dropdownService: DropdownService,
+    private cepService: ConsultaCepService
   ) { }
 
   ngOnInit(): void {
@@ -122,32 +124,11 @@ export class DataFormComponent implements OnInit {
   }
 
   consultaCEP() {
-    let valor = this.formulario.get('endereco.cep')?.value;
-    let form = this.formulario;
+    let cep = this.formulario.get('endereco.cep')?.value;
+    console.log(cep);
 
-    console.log(valor);
-    
-    //Nova variável "cep" somente com dígitos.
-    var cep = valor.replace(/\D/g, '');
-
-    //Verifica se campo cep possui valor informado.
-    if (cep != "") {
-
-      //Expressão regular para validar o CEP.
-      var validacep = /^[0-9]{8}$/;
-
-      //Valida o formato do CEP.
-      if (validacep.test(cep)) {
-
-        this.resetaDadosFormulario();
-
-        //Faz a chamada GET
-        this.http.get(`https://viacep.com.br/ws/${cep}/json`)
-          .subscribe(
-            // dados => console.log(dados)
-            dados => this.populaFormulario(dados)   // Quando a requisição dá certo
-          );
-      }
+    if (cep != null && cep != "") {
+      this.cepService.consultaCEP(cep)?.subscribe(dados => this.populaFormulario(dados));
     }
   }
 
