@@ -109,9 +109,12 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
       <div class="col-3">
         <label for="estado" class="form-label">Estado</label>
         
-        <input type="text" class="form-control" id="estado" 
+        <select class="form-control" id="estado" 
           formControlName="estado"
           [ngClass]="aplicaCssErro('endereco.estado')">
+
+          <option *ngFor="let estado of estados | async" [value]="estado.sigla">{{ estado.nome }}</option>
+        </select>
         
         <div *ngIf="verificaValidTouched('endereco.estado')" class="invalid-feedback">
           Estado é obrigatório

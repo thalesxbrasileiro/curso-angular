@@ -4,6 +4,7 @@ import { FormBuilder, FormControl, FormGroup, NgForm, NgModel, Validators } from
 import { DropdownService } from '../shared/services/dropdown.service';
 import { EstadoBr } from '../shared/models/estado-br';
 import { ConsultaCepService } from '../shared/services/consulta-cep.service';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-data-form',
@@ -13,7 +14,8 @@ import { ConsultaCepService } from '../shared/services/consulta-cep.service';
 export class DataFormComponent implements OnInit {
 
   formulario!: FormGroup;
-  estados: EstadoBr[] = [];
+  // estados: EstadoBr[] = [];
+  estados!: Observable<EstadoBr[]>;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -24,11 +26,12 @@ export class DataFormComponent implements OnInit {
 
   ngOnInit(): void {
 
-    this.dropdownService.getEstadoBr().subscribe(dados => {
+    this.estados = this.dropdownService.getEstadoBr();    // Não precisa fazer subscribe, pois estamos usando async pipe no HTML
+
+    /*this.dropdownService.getEstadoBr().subscribe(dados => {
       this.estados = dados.estados;
-      console.log(dados.estados);
-      
-    });
+      console.log(dados.estados);   
+    });*/
 
     // 1. Usando FormGroup e FormControl para criar o formulário   
     // this.formulario = new FormGroup({
