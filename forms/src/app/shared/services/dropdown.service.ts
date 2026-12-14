@@ -16,4 +16,12 @@ export class DropdownService {
       .pipe(map(resposta => resposta.estados));
   }
 
+  getCargos() {
+    return [
+      { nome: 'Dev', nivel: 'Júnior', desc: 'Dev Jr' },
+      { nome: 'Dev', nivel: 'Pleno', desc: 'Dev Pl' },
+      { nome: 'Dev', nivel: 'Sênior', desc: 'Dev Sr' }
+    ]
+  }
+
 }

@@ -16,6 +16,7 @@ export class DataFormComponent implements OnInit {
   formulario!: FormGroup;
   // estados: EstadoBr[] = [];
   estados!: Observable<EstadoBr[]>;
+  cargos!: any[];
 
   constructor(
     private formBuilder: FormBuilder,
@@ -27,6 +28,8 @@ export class DataFormComponent implements OnInit {
   ngOnInit(): void {
 
     this.estados = this.dropdownService.getEstadoBr();    // Não precisa fazer subscribe, pois estamos usando async pipe no HTML
+
+    this.cargos = this.dropdownService.getCargos();
 
     /*this.dropdownService.getEstadoBr().subscribe(dados => {
       this.estados = dados.estados;
@@ -64,7 +67,9 @@ export class DataFormComponent implements OnInit {
         estado: [null, Validators.required]
         // nome: [null, [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
         // email: [null, Validators.pattern('/^[a-z0-9.]+@[a-z0-9]+\.[a-z]+\.([a-z]+)?$/i')]
-      })      
+      }),
+      
+      cargo: [null]
     });
     
   }
@@ -170,6 +175,12 @@ export class DataFormComponent implements OnInit {
         estado: null
       }
     });
+  }
+
+  setarCargo() {
+    const cargo = { nome: 'Dev', nivel: 'Pleno', desc: 'Dev Pl' };
+    
+    this.formulario.get('cargo')?.setValue(cargo);
   }
 
 }
