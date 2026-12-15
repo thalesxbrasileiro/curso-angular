@@ -183,4 +183,8 @@ export class DataFormComponent implements OnInit {
     this.formulario.get('cargo')?.setValue(cargo);
   }
 
+  compararCargos(obj1: any, obj2: any) {
+    return obj1 && obj2 ? (obj1.nome === obj2.nome && obj1.nivel === obj2.nivel && obj1.desc === obj2.desc) : obj1 === obj2;
+  }
+
 }

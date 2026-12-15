@@ -128,7 +128,7 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
     <div class="col-3">
       <label for="cargo" class="form-label">Cargo</label>
   
-      <select class="form-control" id="cargo" formControlName="cargo" [ngClass]="aplicaCssErro('cargo')">
+      <select class="form-control" id="cargo" formControlName="cargo" [ngClass]="aplicaCssErro('cargo')" [compareWith]="compararCargos">
   
         <option *ngFor="let cargo of cargos" [ngValue]="cargo">{{ cargo.desc }}</option>
       </select>
