@@ -124,8 +124,8 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
 
   </div>
 
-  <div class="form-group mt-4">
-    <div class="col-3">
+  <div class="form-group mt-5 d-flex">
+    <div class="col-3 p-2 flex-fill">
       <label for="cargo" class="form-label">Cargo</label>
   
       <select class="form-control" id="cargo" formControlName="cargo" [ngClass]="aplicaCssErro('cargo')" [compareWith]="compararCargos">
@@ -137,7 +137,7 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
       </div>
     </div>
 
-    <div class="col-3 mt-4">
+    <div class="col-3 p-2 flex-fill">
       <label for="tecnologias" class="form-label">Tecnologias</label>
   
       <select multiple class="form-control" id="tecnologias" formControlName="tecnologias" [ngClass]="aplicaCssErro('tecnologias')">
@@ -149,7 +149,7 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
       </div>
     </div>
 
-    <div class="col-3 mt-4" [ngClass]="aplicaCssErro('newsletter')">
+    <div class="col-3 p-2 flex-fill" [ngClass]="aplicaCssErro('newsletter')">
       <span id="newsletter-label" class="form-label">Newsletter</span>
 
       <div class="d-flex gap-3 mt-4" role="radiogroup" aria-labelledby="newsletter-label">
@@ -162,7 +162,7 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
   </div>
 
   <div class="form-group">
-    <div class="form-field mt-8">
+    <div class="form-field mt-4">
       <input type="checkbox" id="checkLabel" class="check" formControlName="termos" [ngClass]="aplicaCssErro('termos')" />
       <label for="checkLabel">Aceito os termos.</label>
 
