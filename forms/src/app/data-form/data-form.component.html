@@ -81,7 +81,7 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
       </div>
     </div>
 
-    <div class="row mt-3">
+    <div class="row mt-4">
       <div class="col-5">
         <label for="bairro" class="form-label">Bairro</label>
         
@@ -136,10 +136,8 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
         Cargo é obrigatório
       </div>
     </div>
-  </div>
 
-  <div class="form-group mt-4">
-    <div class="col-3">
+    <div class="col-3 mt-4">
       <label for="tecnologias" class="form-label">Tecnologias</label>
   
       <select multiple class="form-control" id="tecnologias" formControlName="tecnologias" [ngClass]="aplicaCssErro('tecnologias')">
@@ -150,24 +148,33 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
         Tecnologia é obrigatório
       </div>
     </div>
-  </div>
 
-  <div class="form-group mt-4">
-    <div class="col-3" [ngClass]="aplicaCssErro('newsletter')">
+    <div class="col-3 mt-4" [ngClass]="aplicaCssErro('newsletter')">
       <span id="newsletter-label" class="form-label">Newsletter</span>
 
-      <div class="d-flex gap-3" role="radiogroup" aria-labelledby="newsletter-label">
+      <div class="d-flex gap-3 mt-4" role="radiogroup" aria-labelledby="newsletter-label">
         <div class="form-field" *ngFor="let item of newsletter">
-          <input class="radio" type="radio" 
-            formControlName="newsletter" [value]="item.nome"/>
+          <input class="radio" type="radio" formControlName="newsletter" [value]="item.nome"/>
           <label [for]="'newsletter-' + item.nome">{{ item.desc }}</label>
         </div>
       </div>
-      
     </div>
   </div>
 
-  <button type="submit" class="btn-solid theme-primary mt-7">Submit</button>
+  <div class="form-group">
+    <div class="form-field mt-8">
+      <input type="checkbox" id="checkLabel" class="check" formControlName="termos" [ngClass]="aplicaCssErro('termos')" />
+      <label for="checkLabel">Aceito os termos.</label>
+
+      <app-campo-control-erro 
+        [mostrarErro]="verificaValidTouched('termos')" 
+        msgErro="Por favor, aceite os termos">
+      </app-campo-control-erro>
+
+    </div>
+  </div>
+
+  <button type="submit" class="btn-solid theme-primary mt-8">Submit</button>
   <button type="button" class="btn btn-default mt-7 ms-2" (click)="resetar()">Cancelar</button>
   <button type="button" class="theme-info btn-solid mt-7 ms-2" (click)="setarCargo()">Cargo</button>
   <button type="button" class="theme-info btn-solid mt-7 ms-2" (click)="setarTecnologias()">Tecnologias</button>
