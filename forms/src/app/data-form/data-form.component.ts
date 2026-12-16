@@ -18,6 +18,7 @@ export class DataFormComponent implements OnInit {
   estados!: Observable<EstadoBr[]>;
   cargos!: any[];
   tecnologias!: any[];
+  newsletter!: any[];
 
   constructor(
     private formBuilder: FormBuilder,
@@ -29,10 +30,9 @@ export class DataFormComponent implements OnInit {
   ngOnInit(): void {
 
     this.estados = this.dropdownService.getEstadoBr();    // Não precisa fazer subscribe, pois estamos usando async pipe no HTML
-
     this.cargos = this.dropdownService.getCargos();
-
     this.tecnologias = this.dropdownService.getTecnologias();
+    this.newsletter = this.dropdownService.getNewsletter();
 
     /*this.dropdownService.getEstadoBr().subscribe(dados => {
       this.estados = dados.estados;
@@ -73,7 +73,8 @@ export class DataFormComponent implements OnInit {
       }),
       
       cargo: [null],
-      tecnologias: [null]
+      tecnologias: [null],
+      newsletter: ['s']     // Define o valor padrão como 's' (sim) para o campo newsletter
     });
     
   }

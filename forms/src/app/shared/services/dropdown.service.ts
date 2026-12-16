@@ -33,4 +33,11 @@ export class DropdownService {
     ];
   }
 
+  getNewsletter() {
+    return [
+      { nome: 's', desc: 'Sim' },
+      { nome: 'n', desc: 'Não' }
+    ];
+  }
+
 }
