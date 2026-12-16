@@ -17,6 +17,7 @@ export class DataFormComponent implements OnInit {
   // estados: EstadoBr[] = [];
   estados!: Observable<EstadoBr[]>;
   cargos!: any[];
+  tecnologias!: any[];
 
   constructor(
     private formBuilder: FormBuilder,
@@ -30,6 +31,8 @@ export class DataFormComponent implements OnInit {
     this.estados = this.dropdownService.getEstadoBr();    // Não precisa fazer subscribe, pois estamos usando async pipe no HTML
 
     this.cargos = this.dropdownService.getCargos();
+
+    this.tecnologias = this.dropdownService.getTecnologias();
 
     /*this.dropdownService.getEstadoBr().subscribe(dados => {
       this.estados = dados.estados;
@@ -69,7 +72,8 @@ export class DataFormComponent implements OnInit {
         // email: [null, Validators.pattern('/^[a-z0-9.]+@[a-z0-9]+\.[a-z]+\.([a-z]+)?$/i')]
       }),
       
-      cargo: [null]
+      cargo: [null],
+      tecnologias: [null]
     });
     
   }
@@ -185,6 +189,10 @@ export class DataFormComponent implements OnInit {
 
   compararCargos(obj1: any, obj2: any) {
     return obj1 && obj2 ? (obj1.nome === obj2.nome && obj1.nivel === obj2.nivel && obj1.desc === obj2.desc) : obj1 === obj2;
+  }
+
+  setarTecnologias() { 
+    this.formulario.get('tecnologias')?.setValue(['java', 'csharp']);
   }
 
 }

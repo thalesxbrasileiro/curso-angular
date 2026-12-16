@@ -24,4 +24,13 @@ export class DropdownService {
     ]
   }
 
+  getTecnologias() {
+    return [
+      { nome: 'java', desc: 'Java' },
+      { nome: 'javascript', desc: 'JavaScript' },
+      { nome: 'python', desc: 'Python' },
+      { nome: 'csharp', desc: 'C#' }
+    ];
+  }
+
 }
