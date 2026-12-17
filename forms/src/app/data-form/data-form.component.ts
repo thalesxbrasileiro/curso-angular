@@ -19,6 +19,7 @@ export class DataFormComponent implements OnInit {
   cargos!: any[];
   tecnologias!: any[];
   newsletter!: any[];
+  frameworks: string[] = ['Angular', 'React', 'Vue'];
 
   constructor(
     private formBuilder: FormBuilder,
@@ -28,7 +29,6 @@ export class DataFormComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-
     this.estados = this.dropdownService.getEstadoBr();    // Não precisa fazer subscribe, pois estamos usando async pipe no HTML
     this.cargos = this.dropdownService.getCargos();
     this.tecnologias = this.dropdownService.getTecnologias();
@@ -75,16 +75,38 @@ export class DataFormComponent implements OnInit {
       cargo: [null],
       tecnologias: [null],
       newsletter: ['s'],     // Define o valor padrão como 's' (sim) para o campo newsletter
-      termos: [null, Validators.pattern('true')]
+      termos: [null, Validators.pattern('true')],
+      frameworks: this.buildFrameworks()
     });
-    
+  }
+
+  buildFrameworks() {
+    const values = this.frameworks.map(() => new FormControl(false));
+
+    return this.formBuilder.array(values);
+
+    // this.formBuilder.array ([
+    //   new FormControl(false),
+    //   new FormControl(false),
+    //   new FormControl(false)
+    // ])
   }
 
   onSubmit(): void {
     console.log(this.formulario);
 
+    let valueSubmit = Object.assign({}, this.formulario.value);
+
+    valueSubmit = Object.assign(valueSubmit, {
+      frameworks: valueSubmit.frameworks
+        .map((v: boolean, i: number) => v ? this.frameworks[i] : null)
+        .filter((v: string | null) => v !== null)
+    });
+
+    console.log(valueSubmit);
+
     if(this.formulario.valid) {
-      this.http.post('https://httpbin.org/post', JSON.stringify(this.formulario.value))
+      this.http.post('https://httpbin.org/post', JSON.stringify(valueSubmit))
       .subscribe(dados => {
         console.log(dados);
         // Resetando o formulário após o envio dos dados

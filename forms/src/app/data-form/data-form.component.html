@@ -1,6 +1,7 @@
 <!--
 formGroup: é uma diretiva que permite associar o formulário com a variável do componente. Ele é usado para associar um grupo de controles de formulário a um elemento HTML específico, permitindo que o estado e os valores do grupo de controles sejam gerenciados de forma centralizada.
 formControlName: é uma diretiva que é usada para associar um controle de formulário a um campo de entrada, como um input ou textarea, permitindo que o valor do controle seja atualizado automaticamente com base na interação do usuário com o elemento HTML.
+formArrayName: é uma diretiva que é usada para associar um FormArray a um grupo de elementos HTML, permitindo que cada controle dentro do array seja gerenciado de forma independente.
 -->
 
 <form [formGroup]="formulario" (ngSubmit)="onSubmit()">
@@ -170,8 +171,19 @@ formControlName: é uma diretiva que é usada para associar um controle de formu
         [mostrarErro]="verificaValidTouched('termos')" 
         msgErro="Por favor, aceite os termos">
       </app-campo-control-erro>
-
     </div>
+  </div>
+
+  <div class="form-group mt-4">
+    <label for="frameworks">Frameworks</label>
+    
+    <div id="frameworks" class="row" formArrayName="frameworks"> 
+      <div class="form-field sm:col-2" *ngFor="let item of frameworks; let i = index">
+        <input type="checkbox" [id]="'framework-' + i" class="check" [formControlName]="i">
+        <label [for]="'framework-' + i">{{ item }}</label>
+      </div>
+    </div>
+
   </div>
 
   <button type="submit" class="btn-solid theme-primary mt-8">Submit</button>
