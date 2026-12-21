@@ -75,7 +75,7 @@ export class DataFormComponent implements OnInit {
       cargo: [null],
       tecnologias: [null],
       newsletter: ['s'],     // Define o valor padrão como 's' (sim) para o campo newsletter
-      termos: [null, Validators.pattern('true')],
+      termos: [false, Validators.pattern('true')],    // ou Validators.requiredTrue
       frameworks: this.buildFrameworks()
     });
   }
