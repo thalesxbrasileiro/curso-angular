@@ -190,7 +190,7 @@ formArrayName: é uma diretiva que é usada para associar um FormArray a um grup
 
   </div>
 
-  <button type="submit" class="btn-solid theme-primary mt-8">Submit</button>
+  <button type="submit" class="btn-solid theme-primary mt-8" [disabled]="formulario.invalid">Submit</button>
   <button type="button" class="btn btn-default mt-7 ms-2" (click)="resetar()">Cancelar</button>
   <button type="button" class="theme-info btn-solid mt-7 ms-2" (click)="setarCargo()">Cargo</button>
   <button type="button" class="theme-info btn-solid mt-7 ms-2" (click)="setarTecnologias()">Tecnologias</button>
