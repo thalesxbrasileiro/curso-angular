@@ -182,6 +182,10 @@ formArrayName: é uma diretiva que é usada para associar um FormArray a um grup
         <input type="checkbox" [id]="'framework-' + i" class="check" [formControlName]="i">
         <label [for]="'framework-' + i">{{ item }}</label>
       </div>
+      <app-campo-control-erro 
+        [mostrarErro]="verificaValidTouched('frameworks')" 
+        msgErro="Selecione pelo menos uma opção">
+      </app-campo-control-erro>
     </div>
 
   </div>
