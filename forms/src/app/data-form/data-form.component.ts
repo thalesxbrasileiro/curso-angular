@@ -62,7 +62,7 @@ export class DataFormComponent implements OnInit {
       email: [null, [Validators.required, Validators.email]],
       
       endereco: this.formBuilder.group({
-        cep: [null, Validators.required],
+        cep: [null, [Validators.required, FormValidations.cepValidator]],
         numero: [null, Validators.required],
         complemento: [null],
         rua: [null, Validators.required],
@@ -82,7 +82,7 @@ export class DataFormComponent implements OnInit {
   }
 
   buildFrameworks() {
-    const values = this.frameworks.map(() => new FormControl(false));
+    const values = this.frameworks.map(() => new FormControl(false));    
 
     return this.formBuilder.array(values, FormValidations.requiredMinCheckbox(1));
 
@@ -146,6 +146,13 @@ export class DataFormComponent implements OnInit {
     // return !this.formulario.controls[campo]?.valid && this.formulario.controls[campo]?.touched;    // Outra forma de verificar
   }
 
+  verificaRequired(campo: string) {
+    return (
+      this.formulario.get(campo)?.hasError('required') &&
+      this.formulario.get(campo)?.touched
+    )
+  }
+
   verificaEmailInvalido() {
     let campoEmail = this.formulario.get('email');
 
@@ -162,7 +169,6 @@ export class DataFormComponent implements OnInit {
 
   consultaCEP() {
     let cep = this.formulario.get('endereco.cep')?.value;
-    console.log(cep);
 
     if (cep != null && cep != "") {
       this.cepService.consultaCEP(cep)?.subscribe(dados => this.populaFormulario(dados));
@@ -182,7 +188,6 @@ export class DataFormComponent implements OnInit {
 
     this.formulario.patchValue({      // Atualiza apenas os campos especificados do formulário, sem exigir todos os campos preenchidos
       endereco: {
-        cep: dados.cep,
         complemento: dados.complemento,
         rua: dados.logradouro,
         bairro: dados.bairro,

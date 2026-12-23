@@ -72,10 +72,17 @@ formArrayName identifica uma coleção dentro do grupo atual.
         <input type="text" class="form-control" id="cep" 
           formControlName="cep" [ngClass]="aplicaCssErro('endereco.cep')"
           (blur)="consultaCEP()">
+        
+        <app-campo-control-erro 
+          [mostrarErro]="verificaRequired('endereco.cep')"
+          msgErro="O CEP é obrigatório">
+        </app-campo-control-erro>
+        
+        <app-campo-control-erro 
+          [mostrarErro]="formulario.get('endereco.cep').hasError('cepInvalido')"
+          msgErro="CEP inválido">
+        </app-campo-control-erro>
 
-        <div *ngIf="verificaValidTouched('endereco.cep')" class="invalid-feedback">
-          CEP é obrigatório
-        </div>
       </div>
 
       <div class="col-3">

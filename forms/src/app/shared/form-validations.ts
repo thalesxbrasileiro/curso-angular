@@ -13,4 +13,16 @@ export class FormValidations {
       return totalChecked >= min ? null : { required: true };
     };
   }
+
+  static cepValidator(control: AbstractControl) {
+    const cep = control.value;
+    
+    if (cep && cep !== '') {
+      var validacep = /^[0-9]{8}$/;
+
+      return validacep.test(cep) ? null : { cepInvalido: true };
+    }
+    return null;
+  }
+
 }
