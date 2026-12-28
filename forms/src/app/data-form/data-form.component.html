@@ -63,6 +63,18 @@ formArrayName identifica uma coleção dentro do grupo atual.
     </app-campo-control-erro>
   </div>
 
+  <div class="form-group mb-3">
+    <label for="confirmarEmail" class="form-label">Confirmar Email</label>
+    
+    <input type="confirmarEmail" class="form-control" id="confirmarEmail" placeholder="nome@email.com"
+      formControlName="confirmarEmail" [ngClass]="aplicaCssErro('confirmarEmail')">
+
+    <app-campo-control-erro 
+      [mostrarErro]="formulario.get('confirmarEmail')?.hasError('equalsTo')"
+      msgErro="Os emails e devem ser iguais">
+    </app-campo-control-erro>
+  </div>
+
   <div formGroupName="endereco">
 
     <div class="row">

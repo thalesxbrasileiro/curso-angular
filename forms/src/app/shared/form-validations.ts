@@ -25,4 +25,30 @@ export class FormValidations {
     return null;
   }
 
+  static equalsTo(otherField: string) {
+    const validator = (formControl: AbstractControl) => {
+      if (otherField == null) {
+        throw new Error('É necessário informar um campo.');
+      }
+
+      if (!formControl.root || !formControl.root.get(otherField)) {
+        return null;
+      }
+
+      const field = formControl.root.get(otherField);
+
+      if (!field) {
+        throw new Error('O campo informado não existe no formulário.');
+      }
+
+      if (field.value !== formControl.value) {
+        return { equalsTo: otherField };
+      }
+
+      return null;
+    };
+
+    return validator;
+  }
+
 }
