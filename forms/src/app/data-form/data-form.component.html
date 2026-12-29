@@ -53,13 +53,33 @@ formArrayName identifica uma coleção dentro do grupo atual.
       formControlName="email" [ngClass]="aplicaCssErro('email')">
 
     <app-campo-control-erro 
-      [mostrarErro]="verificaValidTouched('email')"
+      *ngIf="verificaRequired('email')" 
+      [mostrarErro]="true" 
       msgErro="Email é obrigatório">
+    </app-campo-control-erro>
+    
+    <app-campo-control-erro 
+      *ngIf="verificaEmailInvalido()" 
+      [mostrarErro]="true" 
+      msgErro="Email é inválido">
     </app-campo-control-erro>
 
     <app-campo-control-erro 
-      [mostrarErro]="verificaEmailInvalido()"
-      msgErro="Email é inválido">
+      *ngIf="formulario.get('email')?.pending" 
+      [mostrarErro]="true" 
+      msgErro="Verificando email...">
+    </app-campo-control-erro>
+
+    <app-campo-control-erro 
+      *ngIf="formulario.get('email')?.valid" 
+      [mostrarSucesso]="true" 
+      msgErro="Email válido">
+    </app-campo-control-erro>
+    
+    <app-campo-control-erro 
+      *ngIf="verificaEmailJaExiste()" 
+      [mostrarErro]="true" 
+      msgErro="Este email já está em uso">
     </app-campo-control-erro>
   </div>
 

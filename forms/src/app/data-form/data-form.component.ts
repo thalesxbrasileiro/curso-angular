@@ -6,6 +6,8 @@ import { EstadoBr } from '../shared/models/estado-br';
 import { ConsultaCepService } from '../shared/services/consulta-cep.service';
 import { Observable } from 'rxjs';
 import { FormValidations } from '../shared/form-validations';
+import { VerificaEmailService } from '../services/verifica-email.service';
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'app-data-form',
@@ -26,10 +28,15 @@ export class DataFormComponent implements OnInit {
     private formBuilder: FormBuilder,
     private http: HttpClient,
     private dropdownService: DropdownService,
-    private cepService: ConsultaCepService
+    private cepService: ConsultaCepService,
+    private verificaEmailService: VerificaEmailService
   ) { }
 
   ngOnInit(): void {
+    // this.verificaEmailService.verificarEmail('email@email.com').subscribe(resultado => {
+    //   console.log('Email existe:', resultado);
+    // });
+
     this.estados = this.dropdownService.getEstadoBr();    // Não precisa fazer subscribe, pois estamos usando async pipe no HTML
     this.cargos = this.dropdownService.getCargos();
     this.tecnologias = this.dropdownService.getTecnologias();
@@ -59,7 +66,13 @@ export class DataFormComponent implements OnInit {
     // 2. Usando FormBuilder para criar o formulário
     this.formulario = this.formBuilder.group({
       nome: [null, [Validators.required, Validators.minLength(3)]],
-      email: [null, [Validators.required, Validators.email]],
+      email: [null,
+        {
+          validators: [Validators.required, Validators.email],
+          asyncValidators: [this.validarEmail.bind(this)],
+          updateOn: 'blur'
+        }],
+      
       confirmarEmail: [null, [FormValidations.equalsTo('email')]],
       
       endereco: this.formBuilder.group({
@@ -155,11 +168,16 @@ export class DataFormComponent implements OnInit {
   }
 
   verificaEmailInvalido() {
-    let campoEmail = this.formulario.get('email');
+    const campoEmail = this.formulario.get('email');
 
-    if (campoEmail?.errors) {
-      return campoEmail?.errors?.['email'] && campoEmail?.touched;
-    }
+    return campoEmail?.errors?.['email']
+      && campoEmail.touched;
+  }
+
+  verificaEmailJaExiste() {
+    const campoEmail = this.formulario.get('email');
+
+    return campoEmail?.errors?.['emailInvalido']
   }
   
   aplicaCssErro(campo: string) {
@@ -224,6 +242,13 @@ export class DataFormComponent implements OnInit {
 
   setarTecnologias() { 
     this.formulario.get('tecnologias')?.setValue(['java', 'csharp']);
+  }
+
+  validarEmail(formControl: FormControl) {
+    return this.verificaEmailService.verificarEmail(formControl.value)
+      .pipe(
+        map((emailExiste: boolean) => emailExiste ? { emailInvalido: true } : null)
+      );
   }
 
 }

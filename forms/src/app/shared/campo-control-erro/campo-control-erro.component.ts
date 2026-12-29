@@ -13,11 +13,11 @@ export class CampoControlErroComponent implements OnInit {
   @Input() 
   msgErro!: string;
 
+  @Input()
+  mostrarSucesso = false;
+
   constructor() { }
-
-  ngOnInit(): void {
-  }
-
-
+  
+  ngOnInit(): void { }
 
 }
